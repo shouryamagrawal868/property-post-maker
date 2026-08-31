@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Property Post Maker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #F7F5F0;
+    --panel: #FFFFFF;
+    --ink: #1C1C1A;
+    --muted: #6B6B63;
+    --rule: #E4E1D8;
+    --gold: #B08D57;
+    --charcoal: #14181A;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 40px;
+  }
+
+  @media (max-width: 860px){
+    .wrap{ grid-template-columns: 1fr; }
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .lede{
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 32px;
+  }
+
+  label{
+    display:block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 18px 0 6px;
+  }
+
+  label:first-of-type{ margin-top: 0; }
+
+  input[type="text"], textarea{
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 10px 12px;
+    outline: none;
+  }
+
+  input[type="text"]:focus, textarea:focus{
+    border-color: var(--gold);
+  }
+
+  textarea{ resize: vertical; min-height: 64px; line-height: 1.4; }
+
+  .file-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    padding: 10px 12px;
+    background: var(--panel);
+  }
+
+  .file-row input[type="file"]{
+    font-size: 12.5px;
+    max-width: 100%;
+  }
+
+  .file-hint{
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .divider{
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 28px 0;
+  }
+
+  .field-hint{
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  button{
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: none;
+    padding: 12px 18px;
+  }
+
+  .btn-primary{
+    background: var(--charcoal);
+    color: #F3EFE7;
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .btn-primary:hover{ background: #1f2529; }
+
+  .btn-secondary{
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--charcoal);
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .btn-secondary:hover{ background: #EFEDE7; }
+
+  .preview-col{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .canvas-shell{
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1080 / 1350;
+    background: var(--charcoal);
+    border: 1px solid var(--rule);
+    box-shadow: 0 8px 28px rgba(20,24,26,0.18);
+    overflow: hidden;
+  }
+
+  canvas{
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .preview-note{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+    text-align: center;
+    max-width: 380px;
+  }
+
+  .credit-line{
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 24px 40px;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="form-col">
+    <h1>Property Post Maker</h1>
+    <p class="lede">Fill in the details below — layout, branding strip and contact line are added automatically.</p>
+
+    <label for="propertyType">Property &amp; type</label>
+    <input id="propertyType" type="text" placeholder="4 BHK Luxury Villa, Ansal Golf City" />
+
+    <label for="location">Location</label>
+    <input id="location" type="text" placeholder="Sushant Golf City, Lucknow" />
+
+    <label for="price">Price</label>
+    <input id="price" type="text" placeholder="₹2.5 Cr onwards" />
+
+    <label for="highlights">Highlights</label>
+    <textarea id="highlights" placeholder="3000 sq.ft&#10;Corner plot&#10;Ready to move"></textarea>
+    <div class="field-hint">One highlight per line, up to 4.</div>
+
+    <label for="photoInput">Property photo</label>
+    <div class="file-row">
+      <input id="photoInput" type="file" accept="image/*" />
+    </div>
+    <div class="field-hint">Optional — leave empty for a designed placeholder backdrop.</div>
+
+    <hr class="divider" />
+
+    <label for="brandName">Brand / agency name</label>
+    <input id="brandName" type="text" placeholder="Your Agency Name" value="Your Agency Name" />
+
+    <label for="tagline">Listing tag</label>
+    <input id="tagline" type="text" placeholder="Featured listing" value="Featured listing" />
+
+    <label for="contact">Contact line</label>
+    <input id="contact" type="text" placeholder="+91 00000 00000  ·  www.youragency.com" value="+91 00000 00000  ·  www.youragency.com" />
+
+    <button class="btn-primary" onclick="draw()">Generate post</button>
+    <button class="btn-secondary" onclick="download()">Download image</button>
+  </div>
+
+  <div class="preview-col">
+    <div class="canvas-shell">
+      <canvas id="canvas" width="1080" height="1350"></canvas>
+    </div>
+    <p class="preview-note">Portrait format, sized for Instagram / WhatsApp sharing. Edit any field and click Generate to update.</p>
+  </div>
+
+</div>
+
+<p class="credit-line">Built by Shouryam Agrawal with Claude</p>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const M = 84;
+const PHOTO_H = 620;
+
+const COLORS = {
+  charcoal: '#14181A',
+  charcoal2: '#1C2226',
+  cream: '#F3EFE7',
+  mutedCream: '#B7B2A6',
+  gold: '#C9A96A',
+  goldDim: 'rgba(201,169,106,0.35)'
+};
+
+let uploadedImage = null;
+
+document.getElementById('photoInput').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    const img = new Image();
+    img.onload = function(){
+      uploadedImage = img;
+      draw();
+    };
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function wrapText(text, maxWidth){
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for(const w of words){
+    const test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function drawCoverImage(img, x, y, w, h){
+  const imgRatio = img.width / img.height;
+  const boxRatio = w / h;
+  let sx, sy, sw, sh;
+  if(imgRatio > boxRatio){
+    sh = img.height;
+    sw = sh * boxRatio;
+    sx = (img.width - sw) / 2;
+    sy = 0;
+  } else {
+    sw = img.width;
+    sh = sw / boxRatio;
+    sx = 0;
+    sy = (img.height - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+function drawPlaceholderHero(){
+  const grad = ctx.createLinearGradient(0, 0, W, PHOTO_H);
+  grad.addColorStop(0, '#1B2124');
+  grad.addColorStop(1, '#0F1213');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, PHOTO_H);
+
+  const glow = ctx.createRadialGradient(W - 160, 140, 20, W - 160, 140, 420);
+  glow.addColorStop(0, 'rgba(201,169,106,0.22)');
+  glow.addColorStop(1, 'rgba(201,169,106,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, PHOTO_H);
+
+  ctx.strokeStyle = 'rgba(201,169,106,0.14)';
+  ctx.lineWidth = 1;
+  for(let gx = 0; gx <= W; gx += 90){
+    ctx.beginPath();
+    ctx.moveTo(gx, 0);
+    ctx.lineTo(gx, PHOTO_H);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = 'rgba(201,169,106,0.10)';
+  const baseY = PHOTO_H;
+  const buildings = [
+    [60, 260, 130], [210, 340, 90], [320, 220, 160],
+    [500, 380, 110], [630, 260, 150], [800, 320, 130], [950, 240, 110]
+  ];
+  for(const [bx, bh, bw] of buildings){
+    ctx.fillRect(bx, baseY - bh, bw, bh);
+  }
+}
+
+function roundRect(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function draw(){
+  const propertyType = document.getElementById('propertyType').value || '4 BHK Luxury Villa, Ansal Golf City';
+  const location = document.getElementById('location').value || 'Sushant Golf City, Lucknow';
+  const price = document.getElementById('price').value || '₹2.5 Cr onwards';
+  const highlightsRaw = document.getElementById('highlights').value || '3000 sq.ft\nCorner plot\nReady to move';
+  const brandName = document.getElementById('brandName').value || 'Your Agency Name';
+  const tagline = document.getElementById('tagline').value || 'Featured listing';
+  const contact = document.getElementById('contact').value || '+91 00000 00000  ·  www.youragency.com';
+
+  const highlights = highlightsRaw.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+
+  ctx.fillStyle = COLORS.charcoal;
+  ctx.fillRect(0, 0, W, H);
+
+  if(uploadedImage){
+    drawCoverImage(uploadedImage, 0, 0, W, PHOTO_H);
+    ctx.fillStyle = 'rgba(20,24,26,0.18)';
+    ctx.fillRect(0, 0, W, PHOTO_H);
+  } else {
+    drawPlaceholderHero();
+  }
+
+  const topScrim = ctx.createLinearGradient(0, 0, 0, 170);
+  topScrim.addColorStop(0, 'rgba(10,12,13,0.55)');
+  topScrim.addColorStop(1, 'rgba(10,12,13,0)');
+  ctx.fillStyle = topScrim;
+  ctx.fillRect(0, 0, W, 170);
+
+  const bottomScrim = ctx.createLinearGradient(0, PHOTO_H - 220, 0, PHOTO_H);
+  bottomScrim.addColorStop(0, 'rgba(20,24,26,0)');
+  bottomScrim.addColorStop(1, 'rgba(20,24,26,0.92)');
+  ctx.fillStyle = bottomScrim;
+  ctx.fillRect(0, PHOTO_H - 220, W, 220);
+
+  ctx.fillStyle = COLORS.cream;
+  ctx.font = '600 32px Inter, sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(brandName, M, 96);
+
+  ctx.font = '500 22px Inter, sans-serif';
+  const tagPadX = 20, tagY = PHOTO_H - 46, tagH = 44;
+  const tagW = ctx.measureText(tagline).width + tagPadX * 2;
+  ctx.strokeStyle = COLORS.gold;
+  ctx.lineWidth = 1.5;
+  roundRect(M, tagY - tagH + 12, tagW, tagH, 22);
+  ctx.stroke();
+  ctx.fillStyle = COLORS.gold;
+  ctx.fillText(tagline, M + tagPadX, tagY - 10);
+
+  ctx.strokeStyle = COLORS.gold;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(M, PHOTO_H);
+  ctx.lineTo(W - M, PHOTO_H);
+  ctx.stroke();
+
+  let y = PHOTO_H + 90;
+
+  ctx.fillStyle = COLORS.cream;
+  ctx.font = '600 58px Fraunces, serif';
+  const titleLines = wrapText(propertyType, W - M * 2);
+  for(const line of titleLines){
+    ctx.fillText(line, M, y);
+    y += 62;
+  }
+
+  y += 6;
+  ctx.fillStyle = COLORS.mutedCream;
+  ctx.font = '400 28px Inter, sans-serif';
+  ctx.fillText(location, M, y);
+
+  y += 84;
+  ctx.fillStyle = COLORS.gold;
+  ctx.font = '600 68px Fraunces, serif';
+  ctx.fillText(price, M, y);
+
+  y += 60;
+  const contentW = W - M * 2;
+  let px = M, py = y;
+  const pillH = 56, pillGap = 16, pillPadX = 22;
+  ctx.font = '400 26px Inter, sans-serif';
+
+  for(const h of highlights){
+    const textW = ctx.measureText(h).width;
+    const pillW = textW + pillPadX * 2;
+    if(px + pillW > M + contentW){
+      px = M;
+      py += pillH + pillGap;
+    }
+    ctx.strokeStyle = COLORS.goldDim;
+    ctx.lineWidth = 1.5;
+    roundRect(px, py, pillW, pillH, pillH / 2);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.cream;
+    ctx.fillText(h, px + pillPadX, py + pillH / 2 + 9);
+    px += pillW + pillGap;
+  }
+
+  const contactRuleY = H - M - 78;
+  ctx.strokeStyle = 'rgba(201,169,106,0.4)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(M, contactRuleY);
+  ctx.lineTo(W - M, contactRuleY);
+  ctx.stroke();
+
+  ctx.fillStyle = COLORS.cream;
+  ctx.font = '600 30px Inter, sans-serif';
+  ctx.fillText(brandName, M, contactRuleY + 46);
+
+  ctx.fillStyle = COLORS.mutedCream;
+  ctx.font = '400 25px Inter, sans-serif';
+  ctx.fillText(contact, M, contactRuleY + 82);
+}
+
+function download(){
+  const link = document.createElement('a');
+  link.download = 'property-post.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+document.fonts.load('600 58px Fraunces').then(() => {
+  return Promise.all([
+    document.fonts.load('600 32px Inter'),
+    document.fonts.load('400 28px Inter'),
+    document.fonts.load('600 68px Fraunces'),
+    document.fonts.load('400 26px Inter'),
+    document.fonts.load('500 22px Inter'),
+    document.fonts.load('400 25px Inter'),
+    document.fonts.load('600 30px Inter')
+  ]);
+}).then(draw).catch(draw);
+
+setTimeout(draw, 400);
+</script>
+
+</body>
+</html>
